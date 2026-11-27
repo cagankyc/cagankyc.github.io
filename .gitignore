@@ -1,0 +1,9 @@
+# Generated Jekyll files
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+
+# Local tools and macOS files
+.bundle/
+.DS_Store

@@ -1,0 +1,28 @@
+---
+layout: default
+---
+
+<div class="post-layout">
+    <nav class="post-toc" aria-label="Article contents" hidden>
+        <p class="post-toc-title">Contents</p>
+        <ol class="post-toc-list"></ol>
+    </nav>
+
+    <article class="post">
+        <a class="back-link" href="{{ '/' | relative_url }}#blog">
+            ← Blog
+        </a>
+
+        <h1>{{ page.title }}</h1>
+
+        <p class="post-meta">
+            <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %d, %Y" }}</time>
+        </p>
+
+        <div class="post-content">
+            {{ content }}
+        </div>
+    </article>
+</div>
+
+<script defer src="{{ '/assets/js/post-toc.js' | relative_url }}"></script>

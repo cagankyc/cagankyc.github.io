@@ -1,0 +1,31 @@
+title: Çağan Kıyıcı
+description: Personal website and blog
+url: "https://cagankyc.github.io"
+baseurl: ""
+theme: null
+
+author:
+  name: Çağan Kıyıcı
+  email: ""
+  github: cagankyc
+  linkedin: cagankyc
+  x: cagankyc
+
+markdown: kramdown
+highlighter: rouge
+permalink: /blog/:title/
+
+kramdown:
+  math_engine: mathjax
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md

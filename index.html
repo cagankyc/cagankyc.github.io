@@ -1,0 +1,79 @@
+---
+layout: default
+---
+
+<section class="profile">
+    <div class="profile-sidebar">
+        <img
+            class="profile-photo"
+            src="{{ '/assets/images/profile.jpg' | relative_url }}"
+            alt="{{ site.author.name }}"
+        >
+
+        <div class="social-links">
+            <a href="mailto:{{ site.author.email | escape }}" aria-label="Email"
+               title="Send an email" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/{{ site.author.linkedin | escape }}/"
+               aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"
+               target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-linkedin" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://github.com/{{ site.author.github | escape }}"
+               aria-label="GitHub (opens in a new tab)" title="GitHub"
+               target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-github" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://x.com/{{ site.author.x | escape }}"
+               aria-label="X (opens in a new tab)" title="X"
+               target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-twitter-x" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="profile-intro">
+        <h1>{{ site.author.name }}</h1>
+
+        <p>
+            I am an incoming Artificial Intelligence undergraduate
+            at Johannes Kepler University Linz, Austria.
+        </p>
+
+        <p>
+            My interests include machine learning, mathematics,
+            and the foundations of artificial intelligence.
+        </p>
+
+        <p>
+            I use this website to document my learning,
+            share my thoughts, and explore topics that interest me.
+        </p>
+    </div>
+</section>
+
+<section class="blog" id="blog">
+    <h2>Blog</h2>
+
+    {% for post in site.posts %}
+        <article class="blog-entry">
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %d, %Y" }}</time>
+
+            <h3>
+                <a href="{{ post.url | relative_url }}">
+                    {{ post.title }}
+                </a>
+            </h3>
+
+            {% if post.description %}
+                <p>{{ post.description }}</p>
+            {% endif %}
+        </article>
+    {% else %}
+        <p class="empty-state">No articles published yet.</p>
+    {% endfor %}
+</section>
